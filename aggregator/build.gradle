@@ -8,11 +8,17 @@ configurations {
         canBeConsumed = false
         canBeResolved = false
     }
+    resolvable('moduleRuntime') {
+        extendsFrom module
+    }
     resolvable('moduleJavaRuntime') {
         extendsFrom module
         attributes {
             attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage, Usage.JAVA_RUNTIME))
         }
+    }
+    nativeDependency {
+        extendsFrom module
     }
 }
 
@@ -28,7 +34,9 @@ distributions {
             }
             into('bin') {
                 // How do I properly resolve this?
+                // Expecting some.dll and other.dll in here
                 from configurations.nativeRuntime.incoming.artifactView {
+                    withVariantReselection()
                     attributes {
                         attribute(OperatingSystemFamily.OPERATING_SYSTEM_ATTRIBUTE, objects.named(OperatingSystemFamily, OperatingSystemFamily.WINDOWS))
                         attribute(MachineArchitecture.ARCHITECTURE_ATTRIBUTE, objects.named(MachineArchitecture, MachineArchitecture.X86))

@@ -1,0 +1,10 @@
+plugins {
+    id 'java'
+    id 'buildlogic.common'
+}
+
+configurations {
+    nativeDependency {
+        extendsFrom implementation
+    }
+}
