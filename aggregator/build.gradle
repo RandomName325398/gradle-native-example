@@ -1,0 +1,41 @@
+plugins {
+    id 'buildlogic.common'
+    id 'distribution'
+}
+
+configurations {
+    module {
+        canBeConsumed = false
+        canBeResolved = false
+    }
+    resolvable('moduleJavaRuntime') {
+        extendsFrom module
+        attributes {
+            attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage, Usage.JAVA_RUNTIME))
+        }
+    }
+}
+
+dependencies {
+    module project(':C')
+}
+
+distributions {
+    main {
+        contents {
+            into('lib') {
+                from configurations.moduleJavaRuntime
+            }
+            into('bin') {
+                // How do I properly resolve this?
+                from configurations.nativeRuntime.incoming.artifactView {
+                    attributes {
+                        attribute(OperatingSystemFamily.OPERATING_SYSTEM_ATTRIBUTE, objects.named(OperatingSystemFamily, OperatingSystemFamily.WINDOWS))
+                        attribute(MachineArchitecture.ARCHITECTURE_ATTRIBUTE, objects.named(MachineArchitecture, MachineArchitecture.X86))
+                    }
+                }.files
+            }
+        }
+    }
+    // ... other target distributions
+}

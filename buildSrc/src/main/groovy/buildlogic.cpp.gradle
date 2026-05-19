@@ -1,0 +1,7 @@
+plugins {
+    id 'buildlogic.common'
+}
+
+tasks.register('clean', Delete) {
+    delete 'build'
+}

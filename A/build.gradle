@@ -1,0 +1,13 @@
+plugins {
+    id 'buildlogic.common'
+    id 'buildlogic.cpp'
+}
+
+tasks.register('buildWindowsX86', Sync) {
+    from 'lib/windows-x86'
+    into 'build/out'
+}
+
+artifacts {
+    nativeElementWindowsX86 tasks.named('buildWindowsX86')
+}

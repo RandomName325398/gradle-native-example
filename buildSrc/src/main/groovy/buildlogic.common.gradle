@@ -1,0 +1,24 @@
+configurations {
+    nativeDependency {
+        canBeConsumed = false
+        canBeResolved = false
+    }
+    consumable('nativeElementWindowsX86') {
+        attributes {
+            attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage, Usage.NATIVE_RUNTIME))
+            attribute(Bundling.BUNDLING_ATTRIBUTE, objects.named(Bundling, Bundling.EXTERNAL))
+            attribute(OperatingSystemFamily.OPERATING_SYSTEM_ATTRIBUTE, objects.named(OperatingSystemFamily, OperatingSystemFamily.WINDOWS))
+            attribute(MachineArchitecture.ARCHITECTURE_ATTRIBUTE, objects.named(MachineArchitecture, MachineArchitecture.X86))
+        }
+        outgoing {
+            artifact project.layout.projectDirectory.dir('windows-x86')
+        }
+    }
+    // And for linux x64 and arm64 in similar fashion
+    resolvable('nativeRuntime') {
+        extendsFrom nativeDependency
+        attributes {
+            attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage, Usage.NATIVE_RUNTIME))
+        }
+    }
+}
