@@ -4,7 +4,10 @@ plugins {
 }
 
 configurations {
-    nativeDependency {
-        extendsFrom implementation
+    // nativeDependency {
+    //     extendsFrom implementation
+    // }
+    implementation {
+        extendsFrom nativeDependency
     }
 }

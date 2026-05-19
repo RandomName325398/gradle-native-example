@@ -17,6 +17,13 @@ configurations {
             attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage, Usage.JAVA_RUNTIME))
         }
     }
+    resolvable('moduleNativeRuntime') {
+        extendsFrom module
+        attributes {
+            attribute(OperatingSystemFamily.OPERATING_SYSTEM_ATTRIBUTE, objects.named(OperatingSystemFamily, OperatingSystemFamily.WINDOWS))
+            attribute(MachineArchitecture.ARCHITECTURE_ATTRIBUTE, objects.named(MachineArchitecture, MachineArchitecture.X86))
+        }
+    }
     nativeDependency {
         extendsFrom module
     }
@@ -30,18 +37,30 @@ distributions {
     main {
         contents {
             into('lib') {
+                // Expected project B, C, commons-lang3
+
+                // This does not work
+                // from configurations.moduleRuntime.incoming.artifactView {
+                //     withVariantReselection()
+                //     attributes {
+                //         attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage, Usage.JAVA_RUNTIME))
+                //     }
+                // }.files
                 from configurations.moduleJavaRuntime
             }
             into('bin') {
                 // How do I properly resolve this?
+
                 // Expecting some.dll and other.dll in here
-                from configurations.nativeRuntime.incoming.artifactView {
-                    withVariantReselection()
-                    attributes {
-                        attribute(OperatingSystemFamily.OPERATING_SYSTEM_ATTRIBUTE, objects.named(OperatingSystemFamily, OperatingSystemFamily.WINDOWS))
-                        attribute(MachineArchitecture.ARCHITECTURE_ATTRIBUTE, objects.named(MachineArchitecture, MachineArchitecture.X86))
-                    }
-                }.files
+
+                // from configurations.nativeRuntime.incoming.artifactView {
+                //     withVariantReselection()
+                //     attributes {
+                //         attribute(OperatingSystemFamily.OPERATING_SYSTEM_ATTRIBUTE, objects.named(OperatingSystemFamily, OperatingSystemFamily.WINDOWS))
+                //         attribute(MachineArchitecture.ARCHITECTURE_ATTRIBUTE, objects.named(MachineArchitecture, MachineArchitecture.X86))
+                //     }
+                // }.files
+                from configurations.moduleNativeRuntime
             }
         }
     }
