@@ -8,6 +8,9 @@ configurations {
         canBeConsumed = false
         canBeResolved = false
     }
+    named('nativeDependency') {
+        extendsFrom module
+    }
     resolvable('moduleRuntime') {
         extendsFrom module
     }
@@ -20,12 +23,8 @@ configurations {
     resolvable('moduleNativeRuntime') {
         extendsFrom module
         attributes {
-            attribute(OperatingSystemFamily.OPERATING_SYSTEM_ATTRIBUTE, objects.named(OperatingSystemFamily, OperatingSystemFamily.WINDOWS))
-            attribute(MachineArchitecture.ARCHITECTURE_ATTRIBUTE, objects.named(MachineArchitecture, MachineArchitecture.X86))
+            attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage, Usage.NATIVE_RUNTIME))
         }
-    }
-    nativeDependency {
-        extendsFrom module
     }
 }
 

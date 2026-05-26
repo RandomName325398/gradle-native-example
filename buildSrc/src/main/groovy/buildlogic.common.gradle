@@ -8,6 +8,7 @@ configurations {
         canBeResolved = false
     }
     consumable('nativeElementWindowsX86') {
+        extendsFrom nativeDependency
         attributes {
             attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage, Usage.NATIVE_RUNTIME))
             attribute(Bundling.BUNDLING_ATTRIBUTE, objects.named(Bundling, Bundling.EXTERNAL))
