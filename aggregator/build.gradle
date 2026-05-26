@@ -8,7 +8,7 @@ configurations {
         canBeConsumed = false
         canBeResolved = false
     }
-    named('nativeDependency') {
+    nativeDependency {
         extendsFrom module
     }
     resolvable('moduleRuntime') {
@@ -18,12 +18,6 @@ configurations {
         extendsFrom module
         attributes {
             attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage, Usage.JAVA_RUNTIME))
-        }
-    }
-    resolvable('moduleNativeRuntime') {
-        extendsFrom module
-        attributes {
-            attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage, Usage.NATIVE_RUNTIME))
         }
     }
 }
@@ -40,6 +34,7 @@ distributions {
 
                 // This does not work
                 // from configurations.moduleRuntime.incoming.artifactView {
+                //     lenient = true
                 //     withVariantReselection()
                 //     attributes {
                 //         attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage, Usage.JAVA_RUNTIME))
@@ -52,14 +47,15 @@ distributions {
 
                 // Expecting some.dll and other.dll in here
 
-                // from configurations.nativeRuntime.incoming.artifactView {
-                //     withVariantReselection()
-                //     attributes {
-                //         attribute(OperatingSystemFamily.OPERATING_SYSTEM_ATTRIBUTE, objects.named(OperatingSystemFamily, OperatingSystemFamily.WINDOWS))
-                //         attribute(MachineArchitecture.ARCHITECTURE_ATTRIBUTE, objects.named(MachineArchitecture, MachineArchitecture.X86))
-                //     }
-                // }.files
-                from configurations.moduleNativeRuntime
+                from configurations.nativeRuntime.incoming.artifactView {
+                    lenient = true
+                    withVariantReselection()
+                    attributes {
+                        attribute(OperatingSystemFamily.OPERATING_SYSTEM_ATTRIBUTE, objects.named(OperatingSystemFamily, OperatingSystemFamily.WINDOWS))
+                        attribute(MachineArchitecture.ARCHITECTURE_ATTRIBUTE, objects.named(MachineArchitecture, MachineArchitecture.X86))
+                    }
+                }.files
+                // from configurations.nativeRuntime
             }
         }
     }

@@ -7,7 +7,4 @@ configurations {
     nativeDependency {
         extendsFrom implementation
     }
-    // implementation {
-    //     extendsFrom nativeDependency
-    // }
 }
